@@ -128,6 +128,25 @@ body.ltr .wrap{direction:ltr}
 .rch{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;justify-content:center}.rch span{font-size:12.5px;font-weight:800;border:1.5px solid var(--bd);border-radius:12px;padding:7px 10px;background:var(--in)}.rch span.on{border-color:#e08a1e;background:#fff4e0;color:#7a4b00}
 .tip{width:100%;margin-top:12px;background:var(--box);border:1px solid var(--bd);border-radius:14px;padding:10px 12px;font-size:13.5px;line-height:1.8;text-align:start}
 </style>
+<style>
+.v5ml{display:flex;flex-direction:column;gap:10px;margin:6px 0 12px}
+.v5ml button{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;border:1.5px solid var(--bd);background:var(--in);color:var(--fg);border-radius:16px;padding:8px 14px;font:inherit;text-align:start;cursor:pointer}
+.v5ml button b{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(243,154,1,.16);color:#a86600;font-size:16px}
+.v5ml button span{flex:1;font-weight:800;font-size:18px}
+.v5ml button em{font-style:normal;font-size:13px;font-weight:800;border-radius:20px;padding:4px 12px;text-align:center}
+.v5ml .wt em{background:rgba(71,85,105,.16);color:#475569}.v5ml .rj em{background:rgba(192,57,43,.15);color:#c0392b}.v5ml .pe em{background:rgba(232,137,12,.18);color:#a85f00}.v5ml .dn em{background:rgba(47,158,102,.16);color:#1f7a4d}
+.v5ml .pe,.v5ml .dn{opacity:.72}.v5ml button.on{border-color:#1f7a3a;box-shadow:0 0 0 2px rgba(31,122,58,.25)}
+.v5pk{text-align:center;color:var(--mut);font-size:14px;font-weight:700;margin:4px 0 8px}
+.v5lk{position:fixed;top:0;left:0;right:0;z-index:99;background:#c0392b;color:#fff;font-weight:800;text-align:center;padding:14px 16px;font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.v5bell{position:absolute;top:10px;inset-inline-end:12px;width:38px;height:36px;border:1.5px solid var(--bd);background:var(--in);color:var(--fg);border-radius:12px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.v5bell i{position:absolute;top:4px;inset-inline-end:5px;width:10px;height:10px;border-radius:50%;background:#c0392b;border:2px solid var(--in)}
+.v5np{position:fixed;inset:0;z-index:98;background:rgba(0,0,0,.45);display:flex;align-items:flex-start;justify-content:center;padding:60px 14px}
+.v5nb{background:var(--in);color:var(--fg);border-radius:18px;width:100%;max-width:480px;max-height:80vh;overflow:auto;padding:14px 16px}
+.v5nh{display:flex;justify-content:space-between;align-items:center;font-size:17px;margin-bottom:6px}.v5nh button{border:0;background:none;color:var(--mut);font-size:18px;cursor:pointer}
+.v5ni{padding:11px 0;border-top:1px solid var(--bd);font-weight:700;font-size:15px}.v5ni small{display:block;color:var(--mut);font-size:12.5px;font-weight:600;margin-top:2px}
+.v5ni.ok b{color:#1f7a4d}.v5ni.no b{color:#c0392b}.v5ne{color:var(--mut);text-align:center;padding:18px 0}
+#t_dt,#rdt{display:none}
+</style>
 </head>
 <body>
 <div id="cst" class="cst ok hide"><i></i><span id="cst_t"></span></div>
@@ -144,8 +163,8 @@ body.ltr .wrap{direction:ltr}
  <button class="lgt" id="lgt"></button>
  <div class="brd"><img src="icon.png?v=3" width="30" height="30" alt=""><b>قارئ</b></div>
  <h1 id="t_ttl"></h1><p class="hi" id="t_hi"></p>
- <label for="msel" id="t_met"></label><select id="msel" class="fld"></select>
- <label for="curr" id="t_rd"></label>
+ <button type="button" class="v5bell" id="v5bell" aria-label="bell"></button><label id="t_met"></label><select id="msel" class="fld" style="display:none"></select><div id="mlist" class="v5ml"></div><div id="v5pick" class="v5pk"></div>
+ <div id="fwrap" class="hide"><label for="curr" id="t_rd"></label>
  <div class="rw"><input id="curr" class="fld" type="text" inputmode="decimal" autocomplete="off" placeholder="0000.0"><button type="button" id="camb" aria-label="camera"></button></div>
  <label for="rdt" id="t_dt"></label><input id="rdt" class="fld" type="date" style="font-size:20px">
  <div id="phrow" class="phrow hide"><img id="phimg" alt=""><span id="phtx"></span><button type="button" id="phx" aria-label="X">&#10005;</button></div>
@@ -154,8 +173,11 @@ body.ltr .wrap{direction:ltr}
  <button class="send" id="send"></button>
  <button type="button" id="cant" class="cant" data-k="cant"></button>
  <div id="qn" class="q hide"></div>
+ </div>
  <button type="button" class="help" id="helpb" data-k="help"></button>
 </div>
+<div id="lkb" class="v5lk hide"></div>
+<div id="v5np" class="v5np hide"><div class="v5nb"><div class="v5nh"><b id="v5nt"></b><button type="button" id="v5nx" aria-label="x">&#10005;</button></div><div id="v5nl"></div></div></div>
 <div id="vtut" class="hide"><button type="button" class="tsk" id="tskip" data-k="tskip"></button>
 <div id="tsc">
 <div class="tsl"><span class="chip" data-k="c1"></span><h3 data-k="t1h"></h3><p data-k="t1p"></p><div class="mock"><div class="ml" data-k="rd"></div><div class="mfd">0000.0<span class="mc pulse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span></div></div><div class="tip" data-k="t1q"></div></div>
@@ -469,7 +491,7 @@ $("bshare").addEventListener("click",function(){shareFault("رابط الموظ�
 $("send").addEventListener("click",async function(){
   var dq=window.DUPR||"";window.DUPR=null;
   var v=$("curr").value.trim().replace(",",".").replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)}),n=parseFloat(v);
-  if(!v||isNaN(n)||n<=0)return showErr(T("need"));
+  if(!v||isNaN(n)||n<=0)return showErr(T("need"));var ck=window.V5CHK&&V5CHK(v);if(ck)return showErr(ck);
   var mid=$("msel").value,mn=$("msel").options[$("msel").selectedIndex].text,img="";
   var dt=$("rdt").value,gt=await dateGate(mid,dt);if(gt.stop)return;
   var du=dupOf(mid,dt);if(du&&!dq){dupOpen(du,mid);return}
@@ -499,30 +521,34 @@ function openCam(){
   stream=s;var v=g("mvid");v.srcObject=s;g("mcam").classList.remove("hide");g("mres").classList.add("hide");var p=v.play();if(p&&p.catch)p.catch(function(){})
  }).catch(function(){pick()})}
 /* find the bright green LCD; returns box in canvas pixels */
-function core(cv,strict){
+function core(cv,mode){
  var sc=Math.min(1,480/cv.width),w=Math.max(1,Math.round(cv.width*sc)),h=Math.max(1,Math.round(cv.height*sc)),t=document.createElement("canvas");t.width=w;t.height=h;
  var x=t.getContext("2d");x.drawImage(cv,0,0,w,h);var d=x.getImageData(0,0,w,h).data,i,m=new Uint8Array(w*h);
- var tg=strict?170:140,td=strict?35:25;
+ var tg=mode===0?170:mode===1?140:100,td=mode===0?35:mode===1?25:12;
  for(i=0;i<w*h;i++){var r=d[i*4],gg=d[i*4+1],b=d[i*4+2];if(gg>tg&&gg-r>td&&gg-b>td)m[i]=1}
- /* biggest connected green blob = the lit LCD */
+ var dm=m;
+ if(mode>=1){dm=new Uint8Array(w*h);var k=Math.max(2,Math.round(w/120)),y,xx,j;
+  for(y=0;y<h;y++)for(xx=0;xx<w;xx++)if(m[y*w+xx]){for(j=Math.max(0,xx-k);j<=Math.min(w-1,xx+k);j++)dm[y*w+j]=1}
+  var d2=new Uint8Array(w*h);for(y=0;y<h;y++)for(xx=0;xx<w;xx++)if(dm[y*w+xx]){for(j=Math.max(0,y-k);j<=Math.min(h-1,y+k);j++)d2[j*w+xx]=1}dm=d2}
  var lab=new Int32Array(w*h),bestN=0,bestL=0,L=0,st=[];
- for(i=0;i<w*h;i++){if(!m[i]||lab[i])continue;L++;var cnt=0;st.length=0;st.push(i);lab[i]=L;
+ for(i=0;i<w*h;i++){if(!dm[i]||lab[i])continue;L++;var cnt=0;st.length=0;st.push(i);lab[i]=L;
   while(st.length){var q=st.pop();cnt++;var qx=q%w,qy=(q-qx)/w;
-   if(qx>0&&m[q-1]&&!lab[q-1]){lab[q-1]=L;st.push(q-1)}if(qx<w-1&&m[q+1]&&!lab[q+1]){lab[q+1]=L;st.push(q+1)}
-   if(qy>0&&m[q-w]&&!lab[q-w]){lab[q-w]=L;st.push(q-w)}if(qy<h-1&&m[q+w]&&!lab[q+w]){lab[q+w]=L;st.push(q+w)}}
+   if(qx>0&&dm[q-1]&&!lab[q-1]){lab[q-1]=L;st.push(q-1)}if(qx<w-1&&dm[q+1]&&!lab[q+1]){lab[q+1]=L;st.push(q+1)}
+   if(qy>0&&dm[q-w]&&!lab[q-w]){lab[q-w]=L;st.push(q-w)}if(qy<h-1&&dm[q+w]&&!lab[q+w]){lab[q+w]=L;st.push(q+w)}}
   if(cnt>bestN){bestN=cnt;bestL=L}}
- if(bestN<w*h*.006)return null;
- var xs=[],ys=[];for(i=0;i<w*h;i++)if(lab[i]===bestL){xs.push(i%w);ys.push(Math.floor(i/w))}
+ if(bestN<w*h*(mode===0?.006:.002))return null;
+ var xs=[],ys=[];for(i=0;i<w*h;i++)if(lab[i]===bestL&&m[i]){xs.push(i%w);ys.push(Math.floor(i/w))}
+ if(xs.length<30)return null;
  xs.sort(function(a,b){return a-b});ys.sort(function(a,b){return a-b});
  var q=function(a,p){return a[Math.min(a.length-1,Math.floor(a.length*p))]};
  var x0=q(xs,.02),x1=q(xs,.98),y0=q(ys,.02),y1=q(ys,.98),bw=x1-x0,bh=y1-y0;
- if(bw<w*.1||bh<h*.03||bw/bh<1.6||bw/bh>5.5)return null;
+ if(bw<w*.1||bh<h*.02||bw/bh<1.6||bw/bh>6.5)return null;
  return [x0/sc,y0/sc,bw/sc,bh/sc]}
 function expand(b,mx,my,cv){var x0=Math.max(0,b[0]-b[2]*mx),y0=Math.max(0,b[1]-b[3]*my),x1=Math.min(cv.width,b[0]+b[2]*(1+mx)),y1=Math.min(cv.height,b[1]+b[3]*(1+my));return [x0,y0,x1-x0,y1-y0]}
 function norm(v){return String(v||"").trim().replace(",",".").replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)})}
 function scaled(cv,box,mw){var sw=box?box[2]:cv.width,sh=box?box[3]:cv.height,k=Math.min(1,mw/sw),c=document.createElement("canvas");c.width=Math.max(1,Math.round(sw*k));c.height=Math.max(1,Math.round(sh*k));
  var x=c.getContext("2d");x.imageSmoothingQuality="high";if(box)x.drawImage(cv,box[0],box[1],box[2],box[3],0,0,c.width,c.height);else x.drawImage(cv,0,0,c.width,c.height);return c}
-function process(cv){var b=null;try{b=core(cv,true)||core(cv,false)}catch(e){}
+function process(cv){var b=null;try{b=core(cv,0)||core(cv,1)||core(cv,2)}catch(e){}
  show(b?scaled(cv,expand(b,.35,.9,cv),900):scaled(cv,null,1000))}
 function show(c){window.EIMG=c;stop();g("mcam").classList.add("hide");
  var pv=g("mpv");pv.width=c.width;pv.height=c.height;pv.getContext("2d").drawImage(c,0,0);
@@ -585,6 +611,41 @@ function end(){if(!on||!sh||!dec){on=false;return}on=false;var h=sh.offsetHeight
  else{sh.style.transition="transform .2s ease-out";sh.style.transform="translateY(0)";var s2=sh,o2=ov;setTimeout(function(){s2.style.transition="";s2.style.transform="";o2.style.backgroundColor=""},210)}}
 document.addEventListener("touchend",end,{passive:true});document.addEventListener("touchcancel",end,{passive:true})})();
 /*SWIPE-DOWN-END*/
+/*V5*/
+(function(){
+var A={st0:"بانتظار القراءة",st1:"وصلت · بانتظار المسؤول",st2:"قرأه المسؤول",st3:"قرأه {n}",st4:"رُفضت · أعد القراءة",lk:"هذا العداد مقفل: {s}",pick:"اختر عدّاداً من القائمة لتبدأ",needph:"صوّر العداد أولاً",need4:"الرقم يجب ألا يقل عن ٤ أرقام",nt:"الإشعارات",nt0:"لا توجد إشعارات",nok:"سُجّلت قراءة «{m}»",nno:"رُفضت قراءة «{m}». أعد القراءة",ml:"العدادات"};
+var B={st0:"রিডিংয়ের অপেক্ষায়",st1:"পৌঁছেছে · অ্যাডমিনের অপেক্ষায়",st2:"অ্যাডমিন পড়েছেন",st3:"{n} পড়েছেন",st4:"বাতিল · আবার পড়ুন",lk:"এই মিটার বন্ধ: {s}",pick:"শুরু করতে তালিকা থেকে মিটার বেছে নিন",needph:"আগে মিটারের ছবি তুলুন",need4:"সংখ্যা কমপক্ষে ৪ অঙ্কের হতে হবে",nt:"বিজ্ঞপ্তি",nt0:"কোনো বিজ্ঞপ্তি নেই",nok:"«{m}» এর রিডিং নিবন্ধিত হয়েছে",nno:"«{m}» এর রিডিং বাতিল। আবার পড়ুন",ml:"মিটার"};
+Object.assign(TX.ar,A);Object.assign(TX.bn,B);
+var SEL=false,SK="elec_entry_nseen",BELL='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 004 0"/></svg>';
+function nd(n){n=String(n);return LANG==="bn"?n.replace(/\d/g,function(d){return "০১২৩৪৫৬৭৮৯".charAt(+d)}):n.replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩".charAt(+d)})}
+function clk(ts){var d=new Date(ts),h=d.getHours(),m=("0"+d.getMinutes()).slice(-2),a=h>=12?(LANG==="bn"?"PM":"م"):(LANG==="bn"?"AM":"ص");h=h%12||12;var s=nd(h+":"+m)+" "+a;if(Date.now()-ts>=864e5)s=nd(("0"+d.getDate()).slice(-2)+"/"+("0"+(d.getMonth()+1)).slice(-2))+" "+s;return s}
+function st(id){var s=stM(id)||{},q=XS&&XS.q&&XS.q[id],rj=XS&&XS.rj&&XS.rj[id],now=Date.now(),
+ loc=sentGet().some(function(x){return x.m===id&&now-x.t<2*864e5&&String(x.d).slice(0,7)===todayS().slice(0,7)});
+ if(q)return{k:"pe",l:T("st1")+" · "+clk(q.t),lock:1};
+ if(rj)return{k:"rj",l:T("st4")};
+ if(loc&&!s.r)return{k:"pe",l:T("st1"),lock:1};
+ if(s.r){var w=s.w;return{k:"dn",lock:1,l:w&&w.n?T("st3").replace("{n}",w.n)+" · "+clk(w.t):T("st2")}}
+ return{k:"wt",l:T("st0")}}
+function lst(){var el=$("mlist");if(!el||!CFG)return;var cur=$("msel").value;
+ el.innerHTML=CFG.m.map(function(m,i){var s=st(m[0]);return '<button type="button" class="'+s.k+(SEL&&cur===String(m[0])?" on":"")+'" data-i="'+esc2(m[0])+'"><b>'+nd(i+1)+'</b><span>'+esc2(mNm(m))+'</span><em>'+esc2(s.l)+'</em></button>'}).join("");
+ $("t_met").textContent=T("ml");$("v5pick").textContent=SEL?"":T("pick");$("v5pick").style.display=SEL?"none":"";$("fwrap").classList.toggle("hide",!SEL);bell()}
+function ban(t){var b=$("lkb");b.textContent=t;b.classList.remove("hide");clearTimeout(ban.t);ban.t=setTimeout(function(){b.classList.add("hide")},3000)}
+$("mlist").addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;var id=b.dataset.i,m=CFG.m.filter(function(x){return String(x[0])===id})[0],s=st(id);
+ if(s.lock){ban(T("lk").replace("{s}",s.l));return}
+ $("msel").value=id;SEL=true;window.EIMG=null;if(window.phShow)phShow();$("curr").value="";lst();try{$("fwrap").scrollIntoView({behavior:"smooth",block:"start"})}catch(e){}});
+function ns(){var a=[];try{a=((XS&&XS.h)||[]).filter(function(x){return CFG&&x.e===CFG.e})}catch(e){}return a}
+function seen(){try{return +localStorage.getItem(SK)||0}catch(e){return 0}}
+function bell(){var b=$("v5bell");if(!b)return;var n=ns().filter(function(x){return x.t>seen()}).length;b.innerHTML=BELL+(n?"<i></i>":"")}
+function mname(id){var m=CFG.m.filter(function(x){return String(x[0])===id})[0];return m?mNm(m):""}
+$("v5bell").addEventListener("click",function(){var a=ns();$("v5nt").textContent=T("nt");$("v5nl").innerHTML=a.length?a.map(function(x){return '<div class="v5ni '+(x.s==="ok"?"ok":"no")+'"><b>'+esc2(T(x.s==="ok"?"nok":"nno").replace("{m}",mname(x.m)))+'</b><small>'+clk(x.t)+'</small></div>'}).join(""):'<div class="v5ne">'+T("nt0")+'</div>';$("v5np").classList.remove("hide");try{localStorage.setItem(SK,String(Date.now()))}catch(e){}bell()});
+$("v5nx").addEventListener("click",function(){$("v5np").classList.add("hide")});
+$("v5np").addEventListener("click",function(e){if(e.target===this)this.classList.add("hide")});
+var _mo=mOpts;mOpts=function(){_mo();lst()};
+$("again").addEventListener("click",function(){SEL=false;lst()});
+window.V5CHK=function(v){if(!window.EIMG)return T("needph");if(v.replace(/\D/g,"").length<4)return T("need4");return ""};
+lst();
+})();
+/*V5-END*/
 </script>
 </body>
 </html>
